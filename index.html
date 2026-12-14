@@ -298,7 +298,7 @@ async function animateRoll(){
     track.style.transition='none';track.style.transform='translateX(0)';rolling=false;btn.textContent=originalLabel;
     // Commit the exact item shown at the center marker.
     let variant='Normal',earned=winner.points;
-    if(winner.shiny&&randomUnit()<.01){variant='Shiny';earned=Math.round(winner.points*3)}
+    if(winner.shiny&&randomUnit()<.05){variant='Shiny';earned=Math.round(winner.points*10)}
     const picked={...winner,variant,finalName:winner.name,displayName:variant==='Shiny'?'✦ '+winner.name+' ✦':winner.name,earned,date:today()};
     state.lastDate=dailyKey();state.history.unshift(picked);state.history=state.history.slice(0,100);
     let c=state.collection[winner.name]||{name:winner.name,count:0,points:0,tier:winner.tier,shiny:false};
