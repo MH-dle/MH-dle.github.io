@@ -412,7 +412,35 @@ let last=state.history[0];if(last){document.getElementById('cube').textContent=l
 document.getElementById('history').innerHTML=state.history.length?state.history.slice(0,5).map((h,i)=>`<div class="history-row"><div class="item-line"><img class="mini-item" data-item="${esc(h.finalName)}" alt="" onerror="this.style.display='none'"><div><strong>${esc(h.displayName||h.finalName)}</strong><div class="muted">${esc(h.date)} · ${esc(h.variant)}</div></div></div><span class="points">+${h.earned} Shards</span></div>`).join(''):'<div class="empty">Your daily rolls will appear here.</div>';
 let cs=Object.values(state.collection).sort((a,b)=>b.points-a.points);document.getElementById('collection').innerHTML=cs.length?cs.slice(0,5).map(c=>`<div class="collection-row"><div class="item-line"><img class="mini-item" data-item="${esc(c.name)}" alt="" onerror="this.style.display='none'"><div><strong>${esc(c.name)}</strong><div class="muted">${esc(c.tier)} · owned ×${c.count}</div></div></div><span class="points">${c.points} Shards</span></div>`).join(''):'<div class="empty">Collect an item to start your collection.</div>';
 renderBook();}
-document.getElementById('bookSearch')?.addEventListener('input',renderBook);document.getElementById('bookFilter')?.addEventListener('change',renderBook);document.getElementById('rollBtn')?.addEventListener('click',animateRoll);document.getElementById('shareBtn')?.addEventListener('click',shareResult);document.getElementById('clearHistory').addEventListener('click',()=>{if(confirm('Clear your roll history? Your collection and points will remain.')){state.history=[];save()}});render();updateCountdown();setInterval(()=>{updateCountdown();if(state.lastDate!==dailyKey())render()},1000);
+
+document.getElementById('bookSearch')?.addEventListener('input',renderBook);
+document.getElementById('bookFilter')?.addEventListener('change',renderBook);
+document.getElementById('rollBtn')?.addEventListener('click',animateRoll);
+document.getElementById('shareBtn')?.addEventListener('click',shareResult);
+
+document.getElementById('clearHistory').addEventListener('click',()=>{
+  if(confirm('Clear your roll history? Your collection and points will remain.')){
+    state.history=[];
+    save();
+  }
+});
+
+render();
+updateCountdown();
+
+// Only re-render when the UTC date actually changes.
+let lastObservedDay=dailyKey();
+
+setInterval(()=>{
+  updateCountdown();
+
+  const currentDay=dailyKey();
+
+  if(currentDay!==lastObservedDay){
+    lastObservedDay=currentDay;
+    render();
+  }
+},1000);
 </script></body></html>
 
 <style>
