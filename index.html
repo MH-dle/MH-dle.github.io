@@ -34,7 +34,7 @@
   </div>
   <p class="book-note">Discover items by rolling them. Search by item name or tier, or filter to see discovered, missing, and shiny items.</p>
 </section>
-<p class="foot">MHdle is a fan-made daily game inspired by Miners Haven and the CS:GO crate opening system. This is not affiliated with Roblox, CS:GO, the game's creators, or The Miner's Haven Wikia on Fandom. The 5% shiny odds are for convenience related to the daily nature of this project. Daily rolls use this browser's local storage and reset at 12:00 AM UTC.</p>
+<p class="foot">MHdle is a fan-made daily game inspired by Miners Haven and the CS:GO crate opening system. This is not affiliated with Roblox, CS:GO, Miner's Haven, or The Miner's Haven Wikia.</p>
 <p class="foot">Created and managed by SamBurned. Reach out to me on Discord @SamBurned if you have any questions.</p></main>
 <script>
 const items=[
@@ -288,7 +288,14 @@ async function animateRoll(){
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   await preloadRouletteImages(track);
   btn.textContent=originalLabel;
-  const tileWidth=120,targetX=Math.max(0,winnerIndex*tileWidth+tileWidth/2-wrap.clientWidth/2);
+  const winnerTile=track.children[winnerIndex];
+  const trackRect=track.getBoundingClientRect();
+  const tileRect=winnerTile.getBoundingClientRect();
+
+  const targetX=Math.max(
+  0,
+  tileRect.left-trackRect.left+tileRect.width/2-wrap.clientWidth/2
+  );
   track.style.transition='none';track.style.transform='translateX(0)';void track.offsetWidth;
   const duration=5600;track.style.transition=`transform ${duration}ms cubic-bezier(.08,.72,.08,1)`;track.style.transform=`translateX(-${targetX}px)`;
   let finished=false;
